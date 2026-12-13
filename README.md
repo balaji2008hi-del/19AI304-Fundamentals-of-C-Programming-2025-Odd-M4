@@ -41,7 +41,62 @@
 ### Step 14: 
   Stop
 # Program:
+#include<stdio.h>
+
+void validateDate();
+
+int main()
+{
+    validateDate();
+    return 0;
+}
+
+void validateDate()
+{
+    int dd, mm, yy;
+
+    printf("Enter the date in DD/MM/YYYY format: ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    if (yy < 1900 || yy > 9999)
+    {
+        printf("Year is not valid\n");
+        return;
+    }
+
+    if (mm < 1 || mm > 12)
+    {
+        printf("Month is not valid\n");
+        return;
+    }
+
+    if (mm == 1 || mm == 3 || mm == 5 || mm == 7 || mm == 8 || mm == 10 || mm == 12)
+    {
+        if (dd >= 1 && dd <= 31)
+            printf("Date is valid.\n");
+        else
+            printf("Date is invalid.\n");
+    }
+    else if (mm == 4 || mm == 6 || mm == 9 || mm == 11)
+    {
+        if (dd >= 1 && dd <= 30)
+            printf("Date is valid.\n");
+        else
+            printf("Date is invalid.\n");
+    }
+    else   /* February */
+    {
+        if (dd >= 1 && dd <= 28)
+            printf("Date is valid.\n");
+        else if (dd == 29 && ((yy % 4 == 0 && yy % 100 != 0) || yy % 400 == 0))
+            printf("Date is valid.\n");
+        else
+            printf("Date is invalid.\n");
+    }
+}
 # Output:
+<img width="1896" height="632" alt="Screenshot 2026-12-13 110551" src="https://github.com/user-attachments/assets/e33f492a-cb2a-434a-a1d8-327cc021c963" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +144,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include<stdio.h>
+
+int max(int a, int b);
+int min(int a, int b);
+
+int main()
+{
+    int num1, num2, maximum, minimum;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    printf("Maximum = %d\n", maximum);
+    printf("Minimum = %d\n", minimum);
+
+    return 0;
+}
+
+int max(int num1, int num2)
+{
+    if (num1 > num2)
+        return num1;
+    else
+        return num2;
+}
+
+int min(int num1, int num2)
+{
+    if (num1 > num2)
+        return num2;
+    else
+        return num1;
+}
 # Output:
+<img width="1812" height="657" alt="Screenshot 2026-12-13 110744" src="https://github.com/user-attachments/assets/55b29087-38b7-42ac-94e0-7a639253d496" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +230,46 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include<stdio.h>
+
+float celtof();
+float ftocel();
+
+int main()
+{
+    float fahrenheit, celsius;
+
+    fahrenheit = celtof();
+    printf("Temperature in Fahrenheit = %.2f\n", fahrenheit);
+
+    celsius = ftocel();
+    printf("Temperature in Celsius = %.2f\n", celsius);
+
+    return 0;
+}
+
+float celtof()
+{
+    float C, F;
+
+    printf("Enter the temperature in Celsius: ");
+    scanf("%f", &C);
+    F = (C * 9 / 5) + 32;
+    return F;
+}
+
+float ftocel()
+{
+    float f, celsius;
+
+    printf("Enter the temperature in Fahrenheit: ");
+    scanf("%f", &f);
+    celsius = (f - 32) * 5 / 9;
+    return celsius;
+}
 # Output:
+<img width="1752" height="651" alt="Screenshot 2026-12-13 110914" src="https://github.com/user-attachments/assets/c50076ba-28e9-4774-b2a2-78cb5f55f5c7" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +317,63 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include<stdio.h>
+
+#define R 4
+#define C 4
+
+void spiralPrint(int m, int n, int a[R][C]);
+
+int main()
+{
+    int a[R][C] = { {1,  2,  3,  4},
+                    {5,  6,  7,  8},
+                    {9,  10, 11, 12},
+                    {13, 14, 15, 16} };
+
+    printf("Spiral order: ");
+    spiralPrint(R, C, a);
+    printf("\n");
+
+    return 0;
+}
+
+void spiralPrint(int m, int n, int a[R][C])
+{
+    int i, k = 0, l = 0;
+
+    while (k < m && l < n)
+    {
+        /* top row, left to right */
+        for (i = l; i < n; i++)
+            printf("%d ", a[k][i]);
+        k++;
+
+        /* last column, top to bottom */
+        for (i = k; i < m; i++)
+            printf("%d ", a[i][n - 1]);
+        n--;
+
+        /* bottom row, right to left */
+        if (k < m)
+        {
+            for (i = n - 1; i >= l; i--)
+                printf("%d ", a[m - 1][i]);
+            m--;
+        }
+
+        /* first column, bottom to top */
+        if (l < n)
+        {
+            for (i = m - 1; i >= k; i--)
+                printf("%d ", a[i][l]);
+            l++;
+        }
+    }
+}
 # Output:
+<img width="1901" height="656" alt="Screenshot 2026-12-13 111103" src="https://github.com/user-attachments/assets/aecd8b98-e782-4261-9e02-c2ff68065693" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +408,57 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include<stdio.h>
+
+void convertFirstCLastC(char str[]);
+
+int main()
+{
+    char str[100];
+
+    printf("Enter a string: ");
+    scanf("%[^\n]", str);
+
+    convertFirstCLastC(str);
+
+    printf("Modified string: %s\n", str);
+
+    return 0;
+}
+
+void convertFirstCLastC(char str[])
+{
+    int i, len = 0;
+
+    while (str[len] != '\0')
+        len++;
+
+    if (len == 0)
+        return;
+
+    /* first character */
+    if (str[0] >= 'a' && str[0] <= 'z')
+        str[0] = str[0] - 32;
+
+    /* characters before and after each space */
+    for (i = 1; i <= len - 2; i++)
+    {
+        if (str[i] == ' ')
+        {
+            if (str[i - 1] >= 'a' && str[i - 1] <= 'z')
+                str[i - 1] = str[i - 1] - 32;
+            if (str[i + 1] >= 'a' && str[i + 1] <= 'z')
+                str[i + 1] = str[i + 1] - 32;
+        }
+    }
+
+    /* last character */
+    if (str[len - 1] >= 'a' && str[len - 1] <= 'z')
+        str[len - 1] = str[len - 1] - 32;
+}
 # Output:
+<img width="1892" height="647" alt="Screenshot 2026-12-13 111250" src="https://github.com/user-attachments/assets/09f790df-a620-4804-9a02-d6769c2e3b30" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
